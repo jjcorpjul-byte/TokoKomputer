@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Tubes4" default="deploy" basedir=".">
+    
+    <property name="src.dir" value="src/main/java"/>
+    <property name="webapp.dir" value="src/main/webapp"/>
+    <property name="build.dir" value="build"/>
+    <property name="dist.dir" value="dist"/>
+    <property name="lib.dir" value="lib"/>
+    <property name="tomcat.dir" value="C:/Tomcat"/>
+    
+    <!-- Compile Java files -->
+    <target name="compile">
+        <mkdir dir="${build.dir}/classes"/>
+        <javac srcdir="${src.dir}" destdir="${build.dir}/classes" debug="true">
+            <classpath>
+                <fileset dir="${lib.dir}" includes="*.jar"/>
+            </classpath>
+        </javac>
+    </target>
+    
+    <!-- Create WAR file -->
+    <target name="war" depends="compile">
+        <mkdir dir="${dist.dir}"/>
+        <war destfile="${dist.dir}/Tubes4.war" webxml="${webapp.dir}/WEB-INF/web.xml">
+            <fileset dir="${webapp.dir}"/>
+            <classes dir="${build.dir}/classes"/>
+            <lib dir="${lib.dir}"/>
+        </war>
+    </target>
+    
+    <!-- Deploy to Tomcat -->
+    <target name="deploy" depends="war">
+        <copy file="${dist.dir}/Tubes4.war" todir="${tomcat.dir}/webapps/"/>
+        <echo message="WAR file deployed to Tomcat"/>
+    </target>
+    
+    <!-- Clean -->
+    <target name="clean">
+        <delete dir="${build.dir}"/>
+        <delete dir="${dist.dir}"/>
+    </target>
+
+</project>
